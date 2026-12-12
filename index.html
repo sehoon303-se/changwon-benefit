@@ -318,7 +318,7 @@
     이 조합에는 아직 정리된 혜택이 없어요.<br>다른 지역이나 카테고리를 눌러 보세요.
   </div>
 
-  <a class="riboca" id="ribocaBanner" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener" aria-haspopup="dialog">
+  <a class="riboca" id="ribocaBanner" href="https://sehoon303-se.github.io/stroller-care/" aria-haspopup="dialog">
     <img src="https://sehoon303-se.github.io/stroller-care/assets/riboca-logo.png" alt="리보카 RiBoCa 로고" loading="lazy" width="54" height="54">
     <span class="txt">
       <span class="kicker">창원 유아용품 케어</span>
@@ -365,8 +365,8 @@
       <p class="rb-tag">타고, 뛰고, 깨끗하게</p>
       <p class="rb-desc">유모차·카시트·전동차 대여와 살균 케어,<br>창원에서는 리보카로 시작하세요.</p>
       <div class="rb-actions">
-        <a class="rb-btn primary" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener" id="rbAppLink">리보카 앱 시작하기</a>
-        <a class="rb-btn ghost" href="https://sehoon303-se.github.io/stroller-care/supplier.html" target="_blank" rel="noopener" id="rbRegLink">기기 등록하기</a>
+        <a class="rb-btn primary" href="https://sehoon303-se.github.io/stroller-care/" id="rbAppLink">리보카 앱 시작하기</a>
+        <a class="rb-btn ghost" href="https://sehoon303-se.github.io/stroller-care/supplier.html" id="rbRegLink">기기 등록하기</a>
       </div>
       <p class="rb-note">등록은 휴대폰 번호와 동네만 입력하면 바로 시작돼요.</p>
       <button class="rb-replay" type="button" id="rbReplay">광고 영상 다시 보기</button>
@@ -658,7 +658,7 @@
         '<ul class="facts">' + facts + "</ul>" +
         note +
         '<div class="actions">' +
-          '<a class="btn primary" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<a class="btn primary" href="' + esc(item.url) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
             "공식 신청 바로가기</a>" +
           '<button class="btn ghost" type="button" data-share="' + item.id + '">' +
@@ -865,7 +865,7 @@
       if (e.target && e.target.getAttribute && e.target.getAttribute("data-rb-close")) rbClose();
     });
 
-    /* 버튼을 누르면 새 탭으로 열고 모달은 닫는다 */
+    /* 버튼을 누르면 같은 창에서 열고 모달은 닫는다 */
     rbStageLogo.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a.rb-btn") : null;
       if (a) setTimeout(rbClose, 120);
