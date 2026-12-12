@@ -155,6 +155,65 @@
   .riboca .sub{font-size:11.5px; color:var(--ink-3); margin-top:3px}
   .riboca .go{margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:800; color:#fff; background:var(--coral); padding:6px 9px; border-radius:999px; white-space:nowrap}
 
+  /* ---------- riboca 광고영상 → 앱 연결 모달 ---------- */
+  body.rb-lock{overflow:hidden}
+  .rb-modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:14px}
+  .rb-modal[hidden]{display:none}
+  .rb-backdrop{position:absolute; inset:0; background:rgba(8,34,40,.72)}
+  .rb-panel{
+    position:relative; width:100%; max-width:440px; max-height:92vh; overflow:auto; -webkit-overflow-scrolling:touch;
+    background:#fff; border-radius:22px; padding:16px 16px 18px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.55);
+  }
+  .rb-panel:focus{outline:none}
+  .rb-x{
+    position:absolute; top:9px; right:9px; z-index:3; width:34px; height:34px; border:0; border-radius:999px;
+    background:rgba(18,50,56,.08); color:#123238; font-size:19px; line-height:1; font-weight:700; cursor:pointer;
+  }
+  .rb-x:hover{background:rgba(18,50,56,.16)}
+  .rb-kicker{display:block; font-size:10.5px; font-weight:800; color:#a35a13; letter-spacing:.04em; margin-bottom:3px}
+  .rb-head strong{display:block; font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink); padding-right:36px}
+  .rb-video-wrap{
+    margin-top:11px; background:#08262b; border-radius:14px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rb-video-wrap video{display:block; width:100%; max-height:70vh; object-fit:contain; background:#08262b}
+  .rb-foot{margin-top:10px; display:flex; align-items:center; gap:9px}
+  .rb-hint{font-size:11px; color:var(--ink-3); line-height:1.4; margin:0}
+  .rb-skip{
+    margin-left:auto; flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--brand);
+    font:inherit; font-size:12px; font-weight:800; padding:8px 12px; border-radius:999px; cursor:pointer;
+  }
+  .rb-skip:hover{background:#f1fafb}
+  .rb-stage-logo{text-align:center; padding:14px 2px 0}
+  .rb-logo{
+    width:132px; height:132px; margin:4px auto 0; border-radius:30px; overflow:hidden; background:#fff;
+    border:1px solid var(--line); box-shadow:0 16px 32px -18px rgba(15,111,122,.85);
+    animation:rbPop .42s cubic-bezier(.2,.9,.3,1.18) both;
+  }
+  .rb-logo img{width:100%; height:100%; object-fit:cover}
+  @keyframes rbPop{from{opacity:0; transform:scale(.82)} to{opacity:1; transform:scale(1)}}
+  .rb-tag{margin:14px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.16em; color:var(--brand)}
+  .rb-desc{margin:7px 0 0; font-size:13px; color:var(--ink-2); line-height:1.55}
+  .rb-actions{margin-top:16px; display:flex; flex-direction:column; gap:8px}
+  .rb-btn{
+    display:flex; align-items:center; justify-content:center; gap:6px; min-height:47px; padding:0 14px;
+    border-radius:14px; font-size:13.5px; font-weight:800; text-decoration:none; letter-spacing:-.01em;
+    transition:background .16s, transform .16s;
+  }
+  .rb-btn:active{transform:scale(.985)}
+  .rb-btn.primary{background:var(--brand); color:#fff; box-shadow:0 10px 22px -12px rgba(15,111,122,.95)}
+  .rb-btn.primary:hover{background:var(--brand-deep)}
+  .rb-btn.ghost{background:#fff; color:var(--brand); border:1.5px solid #bfe0e3}
+  .rb-btn.ghost:hover{background:#f1fafb}
+  .rb-note{margin:9px 0 0; font-size:10.5px; color:var(--ink-3); line-height:1.45}
+  .rb-replay{margin-top:12px; border:0; background:none; color:var(--ink-3); font:inherit; font-size:11.5px; font-weight:700; text-decoration:underline; cursor:pointer}
+  @media (max-width:400px){
+    .rb-panel{padding:14px 13px 16px; border-radius:18px}
+    .rb-logo{width:112px; height:112px; border-radius:26px}
+    .rb-desc{font-size:12.5px}
+  }
+
   /* ---------- footer ---------- */
   footer{margin-top:20px; padding:0 2px; color:var(--ink-3); font-size:11.5px; line-height:1.6}
   footer .disc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px}
@@ -256,7 +315,7 @@
     이 조합에는 아직 정리된 혜택이 없어요.<br>다른 지역이나 카테고리를 눌러 보세요.
   </div>
 
-  <a class="riboca" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener">
+  <a class="riboca" id="ribocaBanner" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener" aria-haspopup="dialog">
     <img src="https://sehoon303-se.github.io/stroller-care/assets/riboca-logo.png" alt="리보카 RiBoCa 로고" loading="lazy" width="54" height="54">
     <span class="txt">
       <span class="kicker">창원 유아용품 케어</span>
@@ -276,6 +335,41 @@
     </div>
   </footer>
 </main>
+
+<div class="rb-modal" id="ribocaModal" hidden>
+  <div class="rb-backdrop" data-rb-close="1"></div>
+  <div class="rb-panel" id="rbPanel" role="dialog" aria-modal="true" aria-labelledby="rbTitle" tabindex="-1">
+    <button class="rb-x" type="button" id="rbClose" aria-label="닫기">×</button>
+
+    <div id="rbStageVideo">
+      <div class="rb-head">
+        <span class="rb-kicker">리보카 RiBoCa · 50초 광고</span>
+        <strong id="rbTitle">타고, 뛰고, 깨끗하게</strong>
+      </div>
+      <div class="rb-video-wrap">
+        <video id="rbVideo" src="assets/riboca-ad-50s.mp4" poster="assets/riboca-ad-thumb.jpg" controls playsinline webkit-playsinline preload="metadata" aria-label="리보카 50초 광고 영상"></video>
+      </div>
+      <div class="rb-foot">
+        <p class="rb-hint">영상이 끝나면 리보카 앱 화면으로 넘어가요.</p>
+        <button class="rb-skip" type="button" id="rbSkip">건너뛰기 →</button>
+      </div>
+    </div>
+
+    <div class="rb-stage-logo" id="rbStageLogo" hidden>
+      <div class="rb-logo">
+        <img src="https://sehoon303-se.github.io/stroller-care/assets/riboca-logo.png" alt="리보카 RiBoCa" width="132" height="132">
+      </div>
+      <p class="rb-tag">타고, 뛰고, 깨끗하게</p>
+      <p class="rb-desc">유모차·카시트·전동차 대여와 살균 케어,<br>창원에서는 리보카로 시작하세요.</p>
+      <div class="rb-actions">
+        <a class="rb-btn primary" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener" id="rbAppLink">리보카 앱 시작하기</a>
+        <a class="rb-btn ghost" href="https://sehoon303-se.github.io/stroller-care/supplier.html" target="_blank" rel="noopener" id="rbRegLink">기기 등록하기</a>
+      </div>
+      <p class="rb-note">등록은 휴대폰 번호와 동네만 입력하면 바로 시작돼요.</p>
+      <button class="rb-replay" type="button" id="rbReplay">광고 영상 다시 보기</button>
+    </div>
+  </div>
+</div>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -697,6 +791,100 @@
         showToast("입력된 주소를 길게 눌러 직접 복사해 주세요.");
       });
   });
+
+  /* ------- 리보카 배너: 광고영상 → 로고 화면 → 앱/등록 연결 ------- */
+  var rbBanner = document.getElementById("ribocaBanner");
+  var rbModal = document.getElementById("ribocaModal");
+  var rbPanel = document.getElementById("rbPanel");
+  var rbVideo = document.getElementById("rbVideo");
+  var rbStageVideo = document.getElementById("rbStageVideo");
+  var rbStageLogo = document.getElementById("rbStageLogo");
+  var rbCloseBtn = document.getElementById("rbClose");
+  var rbLastFocus = null;
+
+  function rbPlay() {
+    try { rbVideo.currentTime = 0; } catch (e) {}
+    var p = rbVideo.play();
+    if (p && typeof p.catch === "function") p.catch(function () { /* 자동재생이 막히면 재생 버튼으로 */ });
+  }
+
+  function rbShowLogo() {
+    try { rbVideo.pause(); } catch (e) {}
+    rbStageVideo.hidden = true;
+    rbStageLogo.hidden = false;
+  }
+
+  function rbShowVideo() {
+    rbStageLogo.hidden = true;
+    rbStageVideo.hidden = false;
+    rbPlay();
+  }
+
+  function rbOpen() {
+    rbLastFocus = document.activeElement;
+    rbModal.hidden = false;
+    document.body.classList.add("rb-lock");
+    rbStageLogo.hidden = true;
+    rbStageVideo.hidden = false;
+    rbPlay();
+    setTimeout(function () { try { rbCloseBtn.focus({ preventScroll: true }); } catch (e) { rbCloseBtn.focus(); } }, 30);
+  }
+
+  function rbClose() {
+    try { rbVideo.pause(); } catch (e) {}
+    rbModal.hidden = true;
+    document.body.classList.remove("rb-lock");
+    rbStageLogo.hidden = true;
+    rbStageVideo.hidden = false;
+    if (rbLastFocus && rbLastFocus.focus) {
+      try { rbLastFocus.focus({ preventScroll: true }); } catch (e) { rbLastFocus.focus(); }
+    }
+  }
+
+  if (rbBanner && rbModal) {
+    /* 기본 링크(리보카 앱)는 JS가 없을 때 그대로 동작하고, 있으면 영상부터 퇴워 준다 */
+    rbBanner.addEventListener("click", function (e) {
+      e.preventDefault();
+      rbOpen();
+    });
+
+    rbVideo.addEventListener("ended", rbShowLogo);
+    rbVideo.addEventListener("error", function () {
+      /* 영상을 못 불러와도 막히지 않게 로고 화면으로 */
+      rbShowLogo();
+    });
+
+    document.getElementById("rbSkip").addEventListener("click", rbShowLogo);
+    document.getElementById("rbReplay").addEventListener("click", rbShowVideo);
+    rbCloseBtn.addEventListener("click", rbClose);
+
+    rbModal.addEventListener("click", function (e) {
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-rb-close")) rbClose();
+    });
+
+    /* 버튼을 누르면 새 탭으로 열고 모달은 닫는다 */
+    rbStageLogo.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a.rb-btn") : null;
+      if (a) setTimeout(rbClose, 120);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (rbModal.hidden) return;
+      if (e.key === "Escape") { rbClose(); return; }
+      if (e.key !== "Tab") return;
+      var focusables = rbPanel.querySelectorAll('a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])');
+      var list = [];
+      for (var i = 0; i < focusables.length; i++) {
+        var el = focusables[i];
+        if (el.offsetParent === null && el !== rbVideo) continue;
+        list.push(el);
+      }
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
 
   render();
   applyHash();
