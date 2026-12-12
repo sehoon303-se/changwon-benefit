@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>창원맘 혜택 레이더 | 창원·마산·진해 지원금·환급·체험 한눈에</title>
 <meta name="description" content="창원·마산·진해 엄마가 놓치기 쉬운 지원금, 환급금, 상품권, 무료 체험을 한 페이지에. 공식 신청 링크로 바로 이동하세요.">
-<meta name="theme-color" content="#F6FCFD">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="창원맘 혜택 레이더">
 <meta property="og:description" content="창원·마산·진해 놓치기 쉬운 지원금·환급·체험 한눈에 보기">
@@ -13,25 +13,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23149BA6'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FD623C'/%3E%3Cpath d='M32 32 L46 20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    /* 리보카 RiBoCa 아쿠아 팔레트 */
-    --aqua:#34CBD6; --aqua-dk:#149BA6; --aqua-bg:#E3F7F9;
+    /* 리보카 RiBoCa 아쿠아 포인트 — 강조(선택 칩·버튼)에만 */
+    --aqua:#34CBD6; --aqua-dk:#149BA6; --aqua-bg:#E8F8FA;
     --coral:#FD623C; --coral-dk:#D8401F; --mint:#65C17A; --cream:#F8DEC4;
-    --ink:#3B4042; --ink-2:#55595B; --ink-3:#5F6B6E;
-    --bg:#E4F1F4; --paper:#F6FCFD; --card:#FFFFFF; --line:#D8E9EC; --field:#F4FBFC;
+    /* 글자 — 흰 바탕 위에서 흐려지지 않게 진한 톤 */
+    --ink:#1E2426; --ink-2:#3B4042; --ink-3:#4A5457;
+    /* 바탕 — 전체 흰색 */
+    --bg:#FFFFFF; --paper:#FFFFFF; --card:#FFFFFF; --line:#E2ECEE; --field:#F6FAFB;
     --brand:#117F89; --brand-deep:#0B5F68;
     --radius:18px;
-    --shadow:0 1px 2px rgba(59,72,75,.05), 0 10px 26px -14px rgba(59,72,75,.24);
+    --shadow:0 1px 2px rgba(30,36,38,.04), 0 10px 26px -16px rgba(30,36,38,.22);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; color:var(--ink);
-    background:
-      radial-gradient(120% 56% at 2% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
-      radial-gradient(90% 46% at 104% 0%, #DDF3F8 0%, rgba(221,243,248,0) 58%),
-      radial-gradient(80% 42% at 50% 104%, #E9F7EE 0%, rgba(233,247,238,0) 60%),
-      var(--bg);
-    background-repeat:no-repeat;
+    background:#FFFFFF;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
     line-height:1.5; word-break:keep-all;
   }
@@ -41,11 +38,9 @@
 
   /* ---------- header ---------- */
   .hero{
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(221,243,248,.95) 0%, rgba(221,243,248,0) 58%),
-      radial-gradient(90% 80% at 0% 8%, rgba(233,247,238,.85) 0%, rgba(233,247,238,0) 60%),
-      linear-gradient(168deg,#FFFFFF 0%, #F6FCFD 58%, #E7F7FA 100%);
-    color:var(--ink); padding:22px 0 22px;
+    background:#FFFFFF;
+    background-image:linear-gradient(180deg,#FFFFFF 0%, #FFFFFF 72%, #F8FDFE 100%);
+    color:#1E2426; padding:22px 0 22px;
     border-radius:0 0 26px 26px; border-bottom:1px solid var(--line);
   }
   .hero-inner{max-width:520px; margin:0 auto; padding:0 16px}
@@ -54,14 +49,14 @@
   .hero h1{
     margin:10px 0 8px; font-size:clamp(22px,6.6vw,28px); line-height:1.32; letter-spacing:-.02em; font-weight:800;
   }
-  .hero h1 .hl{color:var(--brand-deep); background:linear-gradient(transparent 64%, rgba(248,222,196,.85) 64%)}
-  .hero p.sub{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+  .hero h1 .hl{color:var(--brand-deep); background:linear-gradient(transparent 64%, #DCF3F6 64%)}
+  .hero p.sub{margin:0; font-size:13.5px; color:#3B4042; line-height:1.55}
   .hero .meta{margin-top:12px; display:flex; flex-wrap:wrap; gap:6px}
   .pill{
     display:inline-flex; align-items:center; gap:5px;
     background:#FFFFFF; border:1px solid var(--line);
     color:var(--ink-2); font-size:11.5px; font-weight:600; padding:5px 9px; border-radius:999px;
-    box-shadow:0 1px 2px rgba(59,72,75,.04);
+    box-shadow:0 1px 2px rgba(30,36,38,.04);
   }
 
   /* ---------- month highlight ---------- */
@@ -79,8 +74,8 @@
     background:var(--brand); color:#fff; font-style:normal; font-size:11px; font-weight:800;
     display:inline-flex; align-items:center; justify-content:center;
   }
-  .month li b{font-weight:700}
-  .month li em{font-style:normal; color:var(--ink-3)}
+  .month li b{font-weight:700; color:#1E2426}
+  .month li em{font-style:normal; color:#4A5457}
 
   /* ---------- filters (스크롤하면 페이지와 함께 위로 올라감) ---------- */
   .filters{
@@ -89,18 +84,18 @@
     box-shadow:var(--shadow);
   }
   .fgroup + .fgroup{margin-top:9px}
-  .flabel{font-size:10.5px; font-weight:800; color:var(--ink-3); letter-spacing:.06em; margin-bottom:5px}
+  .flabel{font-size:10.5px; font-weight:800; color:#4A5457; letter-spacing:.06em; margin-bottom:5px}
   .chips{display:flex; flex-wrap:wrap; gap:5px}
   .chip{
-    appearance:none; border:1px solid var(--line); background:#FFFFFF; color:var(--ink-2);
+    appearance:none; border:1px solid var(--line); background:#FFFFFF; color:#3B4042;
     font:inherit; font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px;
     cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .06s;
     min-height:32px;
   }
   .chip:active{transform:scale(.97)}
   .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 4px 12px -6px rgba(17,127,137,.95)}
-  .chip .n{font-weight:700; opacity:.62; margin-left:3px; font-size:11px}
-  .countline{margin:7px 0 0; font-size:11.5px; color:var(--ink-3); display:flex; justify-content:space-between; gap:8px}
+  .chip .n{font-weight:700; opacity:.72; margin-left:3px; font-size:11px}
+  .countline{margin:7px 0 0; font-size:11.5px; color:#4A5457; display:flex; justify-content:space-between; gap:8px}
   .countline b{color:var(--brand-deep)}
 
   /* ---------- cards ---------- */
@@ -115,20 +110,20 @@
   @keyframes flash{0%{background:#EAF9FB}100%{background:#FFFFFF}}
   .card-top{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px}
   .badge{font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:6px; letter-spacing:-.01em}
-  .badge.cat{background:#EFF6F8; color:#41606A}
+  .badge.cat{background:#EEF4F5; color:#3B555C}
   .badge.region{background:var(--aqua-bg); color:var(--brand-deep)}
   .badge.st-always{background:#EAF6EC; color:#2A7C3D}
   .badge.st-regular{background:#FDF4E1; color:#855509}
   .badge.st-open{background:#FFEAE3; color:#B93B18}
-  .card h2{margin:0 0 6px; font-size:16.5px; line-height:1.35; letter-spacing:-.02em; font-weight:800}
+  .card h2{margin:0 0 6px; font-size:16.5px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:#1E2426}
   .amount{margin:0 0 9px; font-size:14px; font-weight:800; color:var(--brand-deep); line-height:1.45}
-  .amount span{font-weight:700; color:var(--ink-2)}
+  .amount span{font-weight:700; color:#3B4042}
   .facts{margin:0 0 10px; padding:0; list-style:none; display:grid; gap:4px}
-  .facts li{position:relative; padding-left:11px; font-size:12.5px; color:var(--ink-2); line-height:1.5}
+  .facts li{position:relative; padding-left:11px; font-size:12.5px; color:#3B4042; line-height:1.5}
   .facts li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--aqua-dk)}
   .facts li b{color:var(--ink); font-weight:700}
   .note{
-    margin:0 0 11px; font-size:11.5px; color:#7A5A1E; background:#FFFCF6; border:1px dashed #EBD9BB;
+    margin:0 0 11px; font-size:11.5px; color:#63430E; background:#FFFAF1; border:1px dashed #E3CFA8;
     border-radius:9px; padding:7px 9px; line-height:1.45;
   }
   .actions{display:flex; gap:7px}
@@ -153,14 +148,14 @@
   .riboca{
     display:flex; align-items:center; gap:12px; margin-top:22px; padding:14px;
     border-radius:18px; text-decoration:none; color:var(--ink);
-    background:linear-gradient(120deg,#FDF7EE 0%,#F6FCFD 52%,#EAF8F0 100%);
-    border:1px solid #EBDCC6; box-shadow:var(--shadow);
+    background:linear-gradient(120deg,#FFFDF8 0%,#FFFFFF 55%,#F5FCFC 100%);
+    border:1px solid #E7DCC9; box-shadow:var(--shadow);
   }
   .riboca img{width:54px; height:54px; border-radius:14px; object-fit:cover; flex:0 0 54px; background:#fff}
   .riboca .txt{min-width:0}
   .riboca .kicker{font-size:10.5px; font-weight:800; color:#8A5A0F; letter-spacing:.04em; margin-bottom:2px}
   .riboca strong{display:block; font-size:13.5px; line-height:1.4; letter-spacing:-.01em}
-  .riboca .sub{font-size:11.5px; color:var(--ink-3); margin-top:3px}
+  .riboca .sub{font-size:11.5px; color:#4A5457; margin-top:3px}
   .riboca .go{margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:800; color:#fff; background:var(--coral); padding:6px 9px; border-radius:999px; white-space:nowrap}
 
   /* ---------- riboca 광고영상 → 앱 연결 모달 ---------- */
@@ -223,15 +218,15 @@
   }
 
   /* ---------- footer ---------- */
-  footer{margin-top:20px; padding:0 2px; color:var(--ink-3); font-size:11.5px; line-height:1.6}
-  footer .disc{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:13px 14px}
-  footer .disc b{color:var(--ink-2)}
+  footer{margin-top:20px; padding:0 2px; color:#4A5457; font-size:11.5px; line-height:1.6}
+  footer .disc{background:#FFFFFF; border:1px solid var(--line); border-radius:14px; padding:13px 14px}
+  footer .disc b{color:#1E2426}
   footer .stamp{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:11px}
 
   /* ---------- toast ---------- */
   .toast{
     position:fixed; left:50%; bottom:22px; transform:translate(-50%,16px);
-    background:#3B4042; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:999px;
+    background:#1E2426; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:999px;
     opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60; max-width:calc(100% - 32px);
     text-align:center; box-shadow:0 10px 30px -8px rgba(0,0,0,.4);
   }
@@ -242,7 +237,7 @@
   .sheet[hidden]{display:none}
   .sheet-box{width:100%; max-width:520px; background:#fff; border-radius:20px 20px 0 0; padding:18px 16px 20px; box-shadow:0 -10px 40px rgba(0,0,0,.25)}
   .sheet-title{margin:0 0 10px; font-size:14px; font-weight:800; letter-spacing:-.01em}
-  .sheet-input{width:100%; font:inherit; font-size:12.5px; color:var(--ink-2); padding:11px 12px; border:1px solid var(--line); border-radius:11px; background:var(--field)}
+  .sheet-input{width:100%; font:inherit; font-size:12.5px; color:#1E2426; padding:11px 12px; border:1px solid var(--line); border-radius:11px; background:var(--field)}
   .sheet-actions{display:flex; gap:8px; margin-top:10px}
   .sheet-actions .btn{flex:1 1 0}
 
