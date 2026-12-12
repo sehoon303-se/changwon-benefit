@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>창원맘 혜택 레이더 | 창원·마산·진해 지원금·환급·체험 한눈에</title>
+<meta name="description" content="창원·마산·진해 엄마가 놓치기 쉬운 지원금, 환급금, 상품권, 무료 체험을 한 페이지에. 공식 신청 링크로 바로 이동하세요.">
+<meta name="theme-color" content="#0f6f7a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="창원맘 혜택 레이더">
+<meta property="og:description" content="창원·마산·진해 놓치기 쉬운 지원금·환급·체험 한눈에 보기">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6f7a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FD623C'/%3E%3Cpath d='M32 32 L46 20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --aqua:#34CBD6; --coral:#FD623C; --mint:#65C17A; --cream:#F8DEC4;
+    --ink:#15272b; --ink-2:#41606a; --ink-3:#6b8792;
+    --bg:#f2f7f8; --card:#ffffff; --line:#dfeaec;
+    --brand:#0f6f7a; --brand-deep:#0a5058;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(16,49,56,.05), 0 8px 24px -12px rgba(16,49,56,.28);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.5; word-break:keep-all;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  .wrap{max-width:520px; margin:0 auto; padding:0 16px 40px}
+
+  /* ---------- header ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(52,203,214,.45) 0%, rgba(52,203,214,0) 55%),
+      radial-gradient(90% 80% at 0% 10%, rgba(101,193,122,.30) 0%, rgba(101,193,122,0) 60%),
+      linear-gradient(160deg,#0f6f7a 0%, #0a5058 100%);
+    color:#fff; padding:22px 0 26px;
+    border-radius:0 0 26px 26px;
+  }
+  .hero-inner{max-width:520px; margin:0 auto; padding:0 16px}
+  .brandline{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.02em; color:#cdeff2}
+  .brandline .radar{width:18px;height:18px; flex:0 0 18px}
+  .hero h1{
+    margin:10px 0 8px; font-size:clamp(22px,6.6vw,28px); line-height:1.32; letter-spacing:-.02em; font-weight:800;
+  }
+  .hero h1 .hl{color:var(--cream)}
+  .hero p.sub{margin:0; font-size:13.5px; color:#d5eef1; line-height:1.55}
+  .hero .meta{margin-top:12px; display:flex; flex-wrap:wrap; gap:6px}
+  .pill{
+    display:inline-flex; align-items:center; gap:5px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+    color:#f4fdfd; font-size:11.5px; font-weight:600; padding:5px 9px; border-radius:999px;
+  }
+
+  /* ---------- month highlight ---------- */
+  .month{
+    margin-top:18px; background:rgba(255,255,255,.97); color:var(--ink);
+    border-radius:16px; padding:14px 14px 12px; box-shadow:var(--shadow);
+  }
+  .month-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+  .month-head b{font-size:14.5px; letter-spacing:-.01em}
+  .month-head span{font-size:11px; font-weight:700; color:var(--brand); background:#e5f6f7; padding:3px 8px; border-radius:999px}
+  .month ul{margin:0; padding:0; list-style:none; display:grid; gap:7px}
+  .month li{display:flex; gap:8px; font-size:13px; line-height:1.45}
+  .month li i{
+    flex:0 0 18px; width:18px; height:18px; margin-top:1px; border-radius:50%;
+    background:var(--brand); color:#fff; font-style:normal; font-size:11px; font-weight:800;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .month li b{font-weight:700}
+  .month li em{font-style:normal; color:var(--ink-3)}
+
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky; top:0; z-index:20; margin:0 -16px; padding:12px 16px 10px;
+    background:rgba(242,247,248,.93); backdrop-filter:saturate(180%) blur(10px);
+    -webkit-backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .fgroup + .fgroup{margin-top:8px}
+  .flabel{font-size:11px; font-weight:800; color:var(--ink-3); letter-spacing:.06em; margin-bottom:6px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{
+    appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2);
+    font:inherit; font-size:12.5px; font-weight:700; padding:7px 11px; border-radius:999px;
+    cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .06s;
+    min-height:34px;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+  .chip .n{font-weight:700; opacity:.62; margin-left:3px; font-size:11px}
+  .countline{margin:9px 0 0; font-size:12px; color:var(--ink-3); display:flex; justify-content:space-between; gap:8px}
+  .countline b{color:var(--brand)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid; gap:12px; margin-top:14px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:15px 15px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    scroll-margin-top:150px;
+  }
+  .card:target{outline:2px solid var(--aqua); outline-offset:2px}
+  .card.flash{animation:flash 1.4s ease-out}
+  @keyframes flash{0%{background:#eafcff}100%{background:#fff}}
+  .card-top{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px}
+  .badge{font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:6px; letter-spacing:-.01em}
+  .badge.cat{background:#eef4f6; color:#3a5b66}
+  .badge.region{background:#eaf7fb; color:#1d6a7a}
+  .badge.st-always{background:#e8f6ec; color:#2e7d46}
+  .badge.st-regular{background:#fff2e6; color:#a35a13}
+  .badge.st-open{background:#ffeae4; color:#c2401f}
+  .card h2{margin:0 0 6px; font-size:16.5px; line-height:1.35; letter-spacing:-.02em; font-weight:800}
+  .amount{margin:0 0 9px; font-size:14px; font-weight:800; color:var(--brand-deep); line-height:1.45}
+  .amount span{font-weight:700; color:var(--ink-2)}
+  .facts{margin:0 0 10px; padding:0; list-style:none; display:grid; gap:4px}
+  .facts li{position:relative; padding-left:11px; font-size:12.5px; color:var(--ink-2); line-height:1.5}
+  .facts li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--aqua)}
+  .facts li b{color:var(--ink); font-weight:700}
+  .note{
+    margin:0 0 11px; font-size:11.5px; color:#8a6a2f; background:#fffaf0; border:1px dashed #f0dcb4;
+    border-radius:9px; padding:7px 9px; line-height:1.45;
+  }
+  .actions{display:flex; gap:7px}
+  .btn{
+    flex:1 1 0; min-width:0; appearance:none; border:0; border-radius:11px; padding:11px 8px;
+    font:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:center; text-decoration:none;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px;
+    transition:filter .15s, transform .06s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--brand); color:#fff}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#f4f9fa; color:var(--brand-deep); border:1px solid var(--line); flex:0 0 44%}
+  .btn svg{width:15px; height:15px; flex:0 0 15px}
+
+  .empty{
+    margin-top:18px; text-align:center; color:var(--ink-3); font-size:13.5px;
+    background:#fff; border:1px dashed var(--line); border-radius:16px; padding:26px 18px;
+  }
+
+  /* ---------- riboca banner ---------- */
+  .riboca{
+    display:flex; align-items:center; gap:12px; margin-top:22px; padding:14px;
+    border-radius:18px; text-decoration:none; color:#14343a;
+    background:linear-gradient(120deg,#fdf3e6 0%,#f3fbfc 52%,#eaf8ef 100%);
+    border:1px solid #f0e2cd; box-shadow:var(--shadow);
+  }
+  .riboca img{width:54px; height:54px; border-radius:14px; object-fit:cover; flex:0 0 54px; background:#fff}
+  .riboca .txt{min-width:0}
+  .riboca .kicker{font-size:10.5px; font-weight:800; color:#a35a13; letter-spacing:.04em; margin-bottom:2px}
+  .riboca strong{display:block; font-size:13.5px; line-height:1.4; letter-spacing:-.01em}
+  .riboca .sub{font-size:11.5px; color:var(--ink-3); margin-top:3px}
+  .riboca .go{margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:800; color:#fff; background:var(--coral); padding:6px 9px; border-radius:999px; white-space:nowrap}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:20px; padding:0 2px; color:var(--ink-3); font-size:11.5px; line-height:1.6}
+  footer .disc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px}
+  footer .disc b{color:var(--ink-2)}
+  footer .stamp{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 10px; font-size:11px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,16px);
+    background:#123238; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60; max-width:calc(100% - 32px);
+    text-align:center; box-shadow:0 10px 30px -8px rgba(0,0,0,.4);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (min-width:560px){
+    .hero{border-radius:0 0 32px 32px}
+    .card{padding:17px 17px 15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important; transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brandline">
+      <svg class="radar" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#9fe3e9" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="4.6" stroke="#9fe3e9" stroke-width="1.5" opacity=".75"/>
+        <path d="M12 12 L19 6.5" stroke="#FD623C" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="1.9" fill="#fff"/>
+      </svg>
+      창원맘 혜택 레이더
+    </div>
+    <h1>창원·마산·진해<br><span class="hl">놓치기 쉬운 지원금·환급·체험</span><br>한눈에 보기</h1>
+    <p class="sub">창원시·경상남도·정부 공식 자료만 모아 정리했어요. 신청은 각 기관 공식 페이지에서 바로 하실 수 있습니다.</p>
+    <div class="meta">
+      <span class="pill">📍 창원시 의창·성산 / 마산 / 진해</span>
+      <span class="pill">🔄 2026.12.12 확인</span>
+    </div>
+
+    <div class="month" aria-labelledby="month-title">
+      <div class="month-head">
+        <b id="month-title">🎁 이번 달 꼭 챙길 혜택</b>
+        <span>2026년 12월</span>
+      </div>
+      <ul>
+        <li><i>1</i><span><b>창원사랑상품권(누비전) 12월분</b> — 10% 할인, 12월 1일 판매 개시 <em>(재고 소진 시 마감)</em></span></li>
+        <li><i>2</i><span><b>부모급여·아동수당</b> — 12월 25일 입금 <em>(공휴일이면 전일 지급)</em></span></li>
+        <li><i>3</i><span><b>건강보험료 환급금</b> — 3년 지나면 소멸, 연말에 한 번 조회해 보세요</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="filters" aria-label="혜택 필터">
+    <div class="fgroup">
+      <div class="flabel" id="lb-region">지역</div>
+      <div class="chips" role="group" aria-labelledby="lb-region" id="regionChips">
+        <button class="chip" type="button" data-filter="region" data-value="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="region" data-value="의창·성산" aria-pressed="false">의창·성산</button>
+        <button class="chip" type="button" data-filter="region" data-value="마산" aria-pressed="false">마산</button>
+        <button class="chip" type="button" data-filter="region" data-value="진해" aria-pressed="false">진해</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <div class="flabel" id="lb-cat">카테고리</div>
+      <div class="chips" role="group" aria-labelledby="lb-cat" id="catChips">
+        <button class="chip" type="button" data-filter="cat" data-value="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="cat" data-value="환급·상품권" aria-pressed="false">환급·상품권</button>
+        <button class="chip" type="button" data-filter="cat" data-value="영유아·출산" aria-pressed="false">영유아·출산</button>
+        <button class="chip" type="button" data-filter="cat" data-value="초등·중고" aria-pressed="false">초등·중고</button>
+        <button class="chip" type="button" data-filter="cat" data-value="무료체험·돌봄" aria-pressed="false">무료체험·돌봄</button>
+      </div>
+    </div>
+    <p class="countline">
+      <span><b id="resultCount">0</b>개 혜택 · 3초 만에 골라 보세요</span>
+      <span id="filterNote"></span>
+    </p>
+  </section>
+
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <div class="empty" id="empty" hidden>
+    이 조합에는 아직 정리된 혜택이 없어요.<br>다른 지역이나 카테고리를 눌러 보세요.
+  </div>
+
+  <a class="riboca" href="https://sehoon303-se.github.io/stroller-care/" target="_blank" rel="noopener">
+    <img src="https://sehoon303-se.github.io/stroller-care/assets/riboca-logo.png" alt="리보카 RiBoCa 로고" loading="lazy" width="54" height="54">
+    <span class="txt">
+      <span class="kicker">창원 유아용품 케어</span>
+      <strong>유모차·카시트·전동차 대여 &amp; 살균 케어는 리보카에서</strong>
+      <span class="sub">수거·세척·살균까지 집 앞에서</span>
+    </span>
+    <span class="go">보기 →</span>
+  </a>
+
+  <footer>
+    <div class="disc">
+      <b>안내</b> · 본 페이지는 창원시 및 공공기관 공개 정보를 바탕으로 정리한 안내 서비스이며, 개인정보를 수집하지 않습니다. 실제 신청은 공식 기관 홈페이지에서 진행됩니다.
+    </div>
+    <div class="stamp">
+      <span>정보 확인일 2026.12.12</span>
+      <span>출처: 창원특례시 · 경상남도 · 보건복지부 · 성평등가족부 · 국민건강보험공단 · 한국환경산업기술원</span>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------- 혜택 데이터: 2026-12-12 공식 페이지에서 확인한 내용만 ------- */
+  var BENEFITS = [
+    {
+      id: "nubijeon",
+      title: "창원사랑상품권(누비전) 10% 할인 판매",
+      cat: "환급·상품권",
+      regions: ["전체"],
+      status: { type: "open", label: "12월분 판매 개시" },
+      amount: "10% 할인 구매 · 1인 월 최대 80만원",
+      details: [
+        "<b>판매</b> 12월 1일(화) 9시 ~ 재고 소진 시까지 (지류·모바일 동시)",
+        "<b>한도</b> 지류 50만원 + 모바일 30만원 = 월 80만원",
+        "<b>구매</b> 지류는 경남은행·농협·새마을금고·신협 창구, 모바일은 ‘창원 누비전’·비플페이 앱",
+        "<b>대상</b> 14세 이상 개인 (법인 할인 없음)"
+      ],
+      note: "12월 1일 개시 후 물량이 떨어지면 조기 마감됩니다. 구매 전 앱 공지에서 잔여 물량을 확인하세요.",
+      url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?amode=view&gcode=1009&idx=888229",
+      source: "창원특례시 새소식 「2026년 12월 누비전 판매 안내」"
+    },
+    {
+      id: "nhis-refund",
+      title: "건강보험료·본인부담금 환급금 조회",
+      cat: "환급·상품권",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "이중납부·자격변동 환급금, 본인부담상한 초과금",
+      details: [
+        "<b>대상</b> 보험료 과오납·본인부담상한액 초과금이 생긴 가입자와 피부양자",
+        "<b>신청</b> 국민건강보험 누리집, ‘The건강보험’ 앱, 가까운 지사 방문, 고객센터 1577-1000",
+        "<b>주의</b> 발생일부터 3년이 지나면 시효 소멸"
+      ],
+      note: "공단은 환급금 안내 문자에 인터넷 주소(URL)를 넣지 않습니다. 링크가 온 문자는 피싱이니 누르지 마세요.",
+      url: "https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?articleNo=10945831&mode=view",
+      source: "국민건강보험공단 「보험료 환급금 조회/신청」"
+    },
+    {
+      id: "cpoint-car",
+      title: "탄소중립포인트(자동차) 주행거리 인센티브",
+      cat: "환급·상품권",
+      regions: ["전체"],
+      status: { type: "regular", label: "정기 · 2~4월 모집" },
+      amount: "감축 실적에 따라 2만 ~ 최대 10만원",
+      details: [
+        "<b>대상</b> 12인승 이하 비사업용 승용·승합차 (전기·수소·하이브리드, 영업용, 서울 등록 차량 제외)",
+        "<b>신청</b> 모집 기간에 car.cpoint.or.kr에서 회원가입·재참여 신청 후 번호판·계기판 사진 제출",
+        "<b>지급</b> 감축률·감축량 중 유리한 실적으로 산정해 12월 지급 (1인 1대, 연 1회)"
+      ],
+      note: "2026년 모집은 2월 23일~3월 26일(경남은 1차 3.9~3.19)에 진행됐습니다. 2027년 모집 일정은 공고로 확인하세요.",
+      url: "https://car.cpoint.or.kr/",
+      source: "한국환경산업기술원 탄소중립포인트 자동차"
+    },
+    {
+      id: "first-meeting",
+      title: "첫만남이용권",
+      cat: "영유아·출산",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "첫째 200만원 · 둘째 이상 300만원",
+      details: [
+        "<b>대상</b> 출생신고 된 아동 (2024년 이후 출생아는 생년월일부터 2년 내 사용)",
+        "<b>신청</b> 행정복지센터 방문, 복지로·정부24 온라인 (보호자가 부모인 경우)",
+        "<b>사용</b> 국민행복카드 포인트로 유흥·사행·레저 등 제외 업종에서 사용"
+      ],
+      note: "출생신고와 함께 ‘행복출산 원스톱 서비스’로 아동수당·부모급여까지 한 번에 신청할 수 있어요.",
+      url: "https://www.gov.kr/portal/service/serviceInfo/135200005015",
+      source: "정부24 「첫만남이용권 지원」"
+    },
+    {
+      id: "parent-allowance",
+      title: "부모급여",
+      cat: "영유아·출산",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "0세 월 100만원 · 1세 월 50만원",
+      details: [
+        "<b>대상</b> 0~23개월 모든 아동 (소득 기준 없음)",
+        "<b>지급</b> 매월 25일 계좌 입금, 2세 생일 전 달까지",
+        "<b>어린이집 이용 시</b> 보육료 차감 후 차액 지급 (0세 41만 6천원, 1세 차액 없음)"
+      ],
+      note: "출생일 포함 60일 안에 신청하면 출생한 달부터 소급 지급됩니다.",
+      url: "https://www.mohw.go.kr/menu.es?mid=a10711030600",
+      source: "보건복지부 「부모급여(영아수당) 지급」"
+    },
+    {
+      id: "changwon-birth",
+      title: "창원시 출산축하금",
+      cat: "영유아·출산",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "첫째 50만원 · 둘째 이상 200만원",
+      details: [
+        "<b>대상</b> 출생신고일 기준 3개월 전부터 신청일까지 창원시에 주민등록을 두고 거주하는 부 또는 모",
+        "<b>둘째 이상</b> 출산 시 100만원 + 시민 1주년 축하금 100만원",
+        "<b>신청기한</b> 출생신고일로부터 1년 이내 (1주년 축하금은 방문 신청만)"
+      ],
+      note: "시민 1주년 축하금은 자녀와 함께 1년을 계속 거주한 날부터 1년 이내에 읍면동 행정복지센터에서 신청합니다.",
+      url: "https://www.changwon.go.kr/cwportal/depart/11067/13982/13992.web",
+      source: "창원특례시 「출산축하금지급」"
+    },
+    {
+      id: "idanuri",
+      title: "경남 i-다누리카드 (다자녀 우대)",
+      cat: "영유아·출산",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "학원·병원 7~10% 할인, 놀이공원 50% 등",
+      details: [
+        "<b>대상</b> 경남에 주소를 두고 막내가 19세 미만인 2자녀 이상(태아 포함) 가정의 부모 1인",
+        "<b>발급</b> NH농협 영업점 방문 (신분증, 주민등록등본)",
+        "<b>혜택</b> 가맹 학원 10%, 병원·의원 7%, 농협 하나로마트 5%, 주요 놀이공원 자유이용권 50% 등"
+      ],
+      note: "신용카드형은 전월 실적 30만원 이상일 때 할인이 적용되고, 가맹점별 혜택은 카드 홈페이지에서 확인해야 합니다.",
+      url: "https://idanury.bccard.com/idanury/html/customer/faq.html",
+      source: "경남 i-다누리카드 · 경상남도 다자녀 우대"
+    },
+    {
+      id: "child-allowance",
+      title: "아동수당",
+      cat: "초등·중고",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "월 10만 5천원 (비수도권 기준)",
+      details: [
+        "<b>대상</b> 2026년 기준 만 9세 미만 모든 아동 (2030년까지 13세 미만으로 확대)",
+        "<b>지급</b> 매월 25일, 기본 10만원 + 비수도권 5천원 추가",
+        "<b>신청</b> 복지로·정부24 온라인, 읍면동 행정복지센터"
+      ],
+      note: "출생일 포함 60일 안에 신청하면 출생한 달부터 소급 지급되고, 한 번 신청하면 대상 연령까지 계속 받습니다.",
+      url: "https://www.gov.kr/portal/service/serviceInfo/135200000120",
+      source: "보건복지부·정부24 「아동수당」"
+    },
+    {
+      id: "idolbom",
+      title: "아이돌봄서비스 (시간제·영아종일제)",
+      cat: "초등·중고",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "시간당 12,790원 중 최대 85% 정부지원",
+      details: [
+        "<b>대상</b> 12세 이하 시간제, 36개월 이하 영아종일제 (맞벌이·다자녀 등 양육공백 가정)",
+        "<b>본인부담</b> 중위 75% 이하 가정 1,918원, 120% 이하 5,116원, 150% 이하 8,952원",
+        "<b>신청</b> 읍면동 행정복지센터에서 지원 유형 결정 후 아이돌봄 누리집(idolbom.go.kr)에서 서비스 신청"
+      ],
+      note: "정부지원 시간은 시간제 연 960시간(한부모 등 1,080시간), 종일제 월 80~200시간입니다.",
+      url: "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+      source: "성평등가족부 「아이돌봄지원사업」"
+    },
+    {
+      id: "dadol",
+      title: "다함께돌봄센터 (초등 방과후)",
+      cat: "초등·중고",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "월 이용료 10만원 이내",
+      details: [
+        "<b>대상</b> 돌봄이 필요한 6~12세 초등학생 (맞벌이·저학년 우선)",
+        "<b>운영</b> 월~금 주 5일, 1일 8시간 이상 (학기 중 오후 중심)",
+        "<b>창원</b> 9개소 운영 — 성산 3, 마산 3, 의창 1, 진해 1 + 9호점(성산 대상중앙로)"
+      ],
+      note: "정원 20명 안팎이라 결원·대기 여부를 센터에 먼저 확인해야 합니다. 정부24 ‘온종일돌봄 원스톱 서비스’로도 신청됩니다.",
+      url: "https://www.changwon.go.kr/cwportal/depart/11067/13998/14013.web",
+      source: "창원특례시 「온종일돌봄」"
+    },
+    {
+      id: "hospital-care",
+      title: "병원아동 돌봄서비스",
+      cat: "무료체험·돌봄",
+      regions: ["전체"],
+      status: { type: "always", label: "상시" },
+      amount: "시간당 13,000원 중 50~90% 지원",
+      details: [
+        "<b>대상</b> 관내 병원에 입원한 만 12세 이하 아동",
+        "<b>지원</b> 1등급 90%(1,300원 부담), 2등급 70%, 3등급 50% / 연 60시간 이내",
+        "<b>이용</b> 08:00~20:00, 1일 1회 4~8시간 (투약 돕기, 식사, 놀이·책 읽기)"
+      ],
+      note: "신청·문의는 창원시가 연계한 사회적경제플랫폼협동조합(055-289-8593)으로 하면 됩니다.",
+      url: "https://www.changwon.go.kr/cwportal/depart/11067/13982/13993.web",
+      source: "창원특례시 「각종출생장려시책현황」"
+    },
+    {
+      id: "toy-library",
+      title: "창원시 아이세상 장난감도서관",
+      cat: "무료체험·돌봄",
+      regions: ["의창·성산", "마산", "진해"],
+      status: { type: "always", label: "상시" },
+      amount: "연회비 1만원 · 대여료 500~5,000원",
+      details: [
+        "<b>대상</b> 창원시에 사는 미취학 자녀를 둔 가정 (아동 명의 회원)",
+        "<b>이용</b> 1인 3점, 기본 1주에 3회까지 연장 / 화~토 운영",
+        "<b>지점</b> 의창점·성산점(육아종합지원센터)·마산회원점·진해점"
+      ],
+      note: "다자녀(2자녀 이상)·수급자·차상위·한부모 가정은 연회비가 면제됩니다. 등본과 신분증을 챙겨 방문하세요.",
+      url: "https://ec.changwon.go.kr/toy/guide.asp",
+      source: "창원시육아종합지원센터 장난감도서관"
+    },
+    {
+      id: "cw-childcare-program",
+      title: "창원시육아종합지원센터 부모-자녀 참여프로그램",
+      cat: "무료체험·돌봄",
+      regions: ["의창·성산"],
+      status: { type: "regular", label: "정기 · 회차별 접수" },
+      amount: "오감·음악·신체·숲 체험 프로그램",
+      details: [
+        "<b>대상</b> 창원시 관내 영유아 가족",
+        "<b>프로그램</b> 오감놀이, 음악놀이, 신체활동, 베이비놀이, 숲 활동",
+        "<b>신청</b> 센터 누리집 로그인 후 ‘가정양육지원 → 프로그램 신청’, 회차별 이용료 입금"
+      ],
+      note: "회차별 모집 공지가 따로 올라오고 이용료가 있습니다. 개강 3일 전까지 전화로 취소해야 환불됩니다.",
+      url: "https://ec.changwon.go.kr/parent/program_guide.asp",
+      source: "창원시육아종합지원센터 가정양육지원"
+    },
+    {
+      id: "science-museum",
+      title: "창원과학체험관 — 미취학·다자녀 무료 입장",
+      cat: "무료체험·돌봄",
+      regions: ["의창·성산"],
+      status: { type: "always", label: "상시" },
+      amount: "미취학 아동·다자녀 가족 전시실 관람료 면제",
+      details: [
+        "<b>면제</b> 초등학교 미취학 아동·영유아, 2자녀 이상 다자녀 부모와 자녀, 한부모·다문화 가정, 65세 이상",
+        "<b>요금</b> 초등 2,000원 · 청소년 2,500원 · 성인 3,000원 (4D·플라네타륨 별도 1,500~2,000원)",
+        "<b>운영</b> 10:00~18:00 (입장 마감 17:00), 매주 월요일 휴관"
+      ],
+      note: "무료 대상도 발권기에서 무료 티켓을 뽑아야 하니 증빙서류(등본 등)를 챙기세요. 주차는 무료입니다.",
+      url: "https://www.changwon.go.kr/cwportal/depart/11061/11073/11521.web",
+      source: "창원특례시 「창원과학체험관 관람/대관 안내」"
+    }
+  ];
+
+  var STATUS_CLASS = { always: "st-always", regular: "st-regular", open: "st-open" };
+  var state = { region: "전체", cat: "전체" };
+
+  var cardsEl = document.getElementById("cards");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("resultCount");
+  var noteEl = document.getElementById("filterNote");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function matches(item) {
+    var regionOk = state.region === "전체" || item.regions.indexOf("전체") > -1 || item.regions.indexOf(state.region) > -1;
+    var catOk = state.cat === "전체" || item.cat === state.cat;
+    return regionOk && catOk;
+  }
+
+  function cardHTML(item) {
+    var facts = item.details.map(function (d) { return "<li>" + d + "</li>"; }).join("");
+    var regionBadge = item.regions.indexOf("전체") > -1 ? "창원 전역" : item.regions.join("·");
+    var note = item.note ? '<p class="note">' + item.note + "</p>" : "";
+    return '' +
+      '<article class="card" id="b-' + item.id + '" data-id="' + item.id + '">' +
+        '<div class="card-top">' +
+          '<span class="badge cat">' + esc(item.cat) + "</span>" +
+          '<span class="badge region">' + esc(regionBadge) + "</span>" +
+          '<span class="badge ' + STATUS_CLASS[item.status.type] + '">' + esc(item.status.label) + "</span>" +
+        "</div>" +
+        "<h2>" + esc(item.title) + "</h2>" +
+        '<p class="amount">' + item.amount + "</p>" +
+        '<ul class="facts">' + facts + "</ul>" +
+        note +
+        '<div class="actions">' +
+          '<a class="btn primary" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+            "공식 신청 바로가기</a>" +
+          '<button class="btn ghost" type="button" data-share="' + item.id + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0 3.5 3.5M12 4 8.5 7.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>' +
+            "공유·복사</button>" +
+        "</div>" +
+      "</article>";
+  }
+
+  function render() {
+    var list = BENEFITS.filter(matches);
+    cardsEl.innerHTML = list.map(cardHTML).join("");
+    countEl.textContent = list.length;
+    emptyEl.hidden = list.length !== 0;
+    var bits = [];
+    if (state.region !== "전체") bits.push(state.region);
+    if (state.cat !== "전체") bits.push(state.cat);
+    noteEl.textContent = bits.length ? bits.join(" · ") + " 기준" : "전체 보기";
+    styleChips();
+  }
+
+  function styleChips() {
+    var chips = document.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i];
+      var on = c.getAttribute("data-value") === state[c.getAttribute("data-filter")];
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function findItem(id) {
+    for (var i = 0; i < BENEFITS.length; i++) if (BENEFITS[i].id === id) return BENEFITS[i];
+    return null;
+  }
+
+  function shareURL(id) {
+    return location.origin + location.pathname + location.search + "#b-" + id;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+      catch (e) { reject(e); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  function handleShare(id) {
+    var item = findItem(id);
+    if (!item) return;
+    var url = shareURL(id);
+    var text = "[창원맘 혜택 레이더] " + item.title + " — " + item.status.label + "\n" + url;
+    if (navigator.share) {
+      navigator.share({ title: item.title, text: item.title + " — 창원맘 혜택 레이더", url: url })
+        .then(function () { showToast("공유했어요"); })
+        .catch(function () { /* 사용자가 취소한 경우 */ });
+      return;
+    }
+    copyText(text)
+      .then(function () { showToast("링크를 복사했어요. 카톡방에 붙여넣으세요!"); })
+      .catch(function () { showToast("복사가 안 됐어요. 주소창을 길게 눌러 복사해 주세요."); });
+  }
+
+  function applyHash() {
+    var h = location.hash;
+    if (!h || h.indexOf("#b-") !== 0) return;
+    var id = h.slice(3);
+    var item = findItem(id);
+    if (!item) return;
+    /* 카드가 필터에 가려져 있으면 필터를 풀어 보여 준다 */
+    if (!matches(item)) { state.region = "전체"; state.cat = "전체"; render(); }
+    var el = document.getElementById("b-" + id);
+    if (!el) return;
+    requestAnimationFrame(function () {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.classList.add("flash");
+      setTimeout(function () { el.classList.remove("flash"); }, 1500);
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if (chip) {
+      var f = chip.getAttribute("data-filter");
+      state[f] = chip.getAttribute("data-value");
+      render();
+      return;
+    }
+    var shareBtn = e.target.closest ? e.target.closest("[data-share]") : null;
+    if (shareBtn) {
+      handleShare(shareBtn.getAttribute("data-share"));
+    }
+  });
+
+  window.addEventListener("hashchange", applyHash);
+
+  render();
+  applyHash();
+
+  /* 카드 수를 칩에 표시 (전체 기준) */
+  (function chipCounts() {
+    var totals = { region: {}, cat: {} };
+    BENEFITS.forEach(function (b) {
+      var rs = b.regions.indexOf("전체") > -1 ? ["의창·성산", "마산", "진해"] : b.regions;
+      rs.forEach(function (r) { totals.region[r] = (totals.region[r] || 0) + 1; });
+      totals.cat[b.cat] = (totals.cat[b.cat] || 0) + 1;
+    });
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i], f = c.getAttribute("data-filter"), v = c.getAttribute("data-value");
+      var n = f === "region" ? (v === "전체" ? BENEFITS.length : (totals.region[v] || 0)) : (v === "전체" ? BENEFITS.length : (totals.cat[v] || 0));
+      var span = document.createElement("span");
+      span.className = "n";
+      span.textContent = n;
+      c.appendChild(span);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
