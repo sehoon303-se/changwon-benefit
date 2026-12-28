@@ -115,6 +115,7 @@
   .badge.st-always{background:#EAF6EC; color:#2A7C3D}
   .badge.st-regular{background:#FDF4E1; color:#855509}
   .badge.st-open{background:#FFEAE3; color:#B93B18}
+  .badge.st-closed{background:#eef0f2; color:#6b7780}
   .card h2{margin:0 0 6px; font-size:16.5px; line-height:1.35; letter-spacing:-.02em; font-weight:800; color:#1E2426}
   .amount{margin:0 0 9px; font-size:14px; font-weight:800; color:var(--brand-deep); line-height:1.45}
   .amount span{font-weight:700; color:#3B4042}
@@ -267,7 +268,7 @@
     <p class="sub">창원시·경상남도·정부 공식 자료만 모아 정리했어요. 신청은 각 기관 공식 페이지에서 바로 하실 수 있습니다.</p>
     <div class="meta">
       <span class="pill">📍 창원시 의창·성산 / 마산 / 진해</span>
-      <span class="pill">🔄 2026.12.21 확인</span>
+      <span class="pill">🔄 2026.12.28 확인</span>
     </div>
 
     <div class="month" aria-labelledby="month-title">
@@ -276,7 +277,7 @@
         <span>2026년 12월</span>
       </div>
       <ul>
-        <li><i>1</i><span><b>창원사랑상품권(누비전) 12월분</b> — 10% 할인, 12월 1일 판매 개시 <em>(재고 소진 시 마감)</em></span></li>
+        <li><i>1</i><span><b>창원사랑상품권(누비전) 연말 특별판매</b> — 모바일 10% 할인, 12월 24일 9시 개시 <em>(1인 10만원 한도·소진 시 마감)</em></span></li>
         <li><i>2</i><span><b>부모급여·아동수당</b> — 12월 25일 입금 <em>(공휴일이면 전일 지급)</em></span></li>
         <li><i>3</i><span><b>건강보험료 환급금</b> — 3년 지나면 소멸, 연말에 한 번 조회해 보세요</span></li>
       </ul>
@@ -333,7 +334,7 @@
       <b>안내</b> · 본 페이지는 창원시 및 공공기관 공개 정보를 바탕으로 정리한 안내 서비스이며, 개인정보를 수집하지 않습니다. 실제 신청은 공식 기관 홈페이지에서 진행됩니다.
     </div>
     <div class="stamp">
-      <span>정보 확인일 2026.12.21</span>
+      <span>정보 확인일 2026.12.28</span>
       <span>출처: 창원특례시 · 경상남도 · 보건복지부 · 성평등가족부 · 국민건강보험공단 · 한국환경산업기술원</span>
     </div>
   </footer>
@@ -391,24 +392,24 @@
 (function () {
   "use strict";
 
-  /* ------- 혜택 데이터: 2026-12-21 공식 페이지에서 확인한 내용만 ------- */
+  /* ------- 혜택 데이터: 2026-12-28 공식 페이지에서 확인한 내용만 ------- */
   var BENEFITS = [
     {
       id: "nubijeon",
-      title: "창원사랑상품권(누비전) 10% 할인 판매",
+      title: "창원사랑상품권(누비전) 연말 모바일 특별판매",
       cat: "환급·상품권",
       regions: ["전체"],
-      status: { type: "open", label: "12월분 판매 개시" },
-      amount: "10% 할인 구매 · 1인 월 최대 80만원",
+      status: { type: "open", label: "연말 특별판매 중" },
+      amount: "10% 할인 구매 · 1인 최대 10만원",
       details: [
-        "<b>판매</b> 12월 1일(화) 9시 ~ 재고 소진 시까지 (지류·모바일 동시)",
-        "<b>한도</b> 지류 50만원 + 모바일 30만원 = 월 80만원",
-        "<b>구매</b> 지류는 경남은행·농협·새마을금고·신협 창구, 모바일은 ‘창원 누비전’·비플페이 앱",
-        "<b>대상</b> 14세 이상 개인 (법인 할인 없음)"
+        "<b>판매</b> 2026년 12월 24일(목) 9시 ~ 자금 소진 시까지 (발행규모 30억원)",
+        "<b>한도</b> 개인 10만원 (모바일 전용)",
+        "<b>구매</b> ‘창원 누비전’·비플페이 등 앱 활용",
+        "<b>할인</b> 개인 10% 할인"
       ],
-      note: "12월 1일 개시 후 물량이 떨어지면 조기 마감됩니다. 구매 전 앱 공지에서 잔여 물량을 확인하세요.",
-      url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?amode=view&gcode=1009&idx=888229",
-      source: "창원특례시 새소식 「2026년 12월 누비전 판매 안내」"
+      note: "연말 특별판매로 자금이 소진되면 조기 마감됩니다. 구매 전 앱 공지에서 잔여 물량을 확인하세요. 문의 지역경제과 055-225-3394.",
+      url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&idx=889417&amode=view",
+      source: "창원특례시 새소식 「2026년 연말 모바일 누비전 특별 할인판매 안내」"
     },
     {
       id: "nhis-refund",
@@ -623,7 +624,7 @@
       title: "고향의봄도서관 2027년 겨울방학특강",
       cat: "무료체험·돌봄",
       regions: ["의창·성산"],
-      status: { type: "open", label: "추가신청 ~12.22" },
+      status: { type: "closed", label: "마감" },
       amount: "수강료 무료 · 초등 1~6학년 (재료비 별도)",
       details: [
         "<b>대상</b> 초등 1~6학년 (강좌별 12명, 다자녀 가족 별도 모집)",
@@ -640,7 +641,7 @@
       title: "마산합포도서관 2027년 겨울방학특강",
       cat: "무료체험·돌봄",
       regions: ["마산"],
-      status: { type: "open", label: "모집 12.22~12.24" },
+      status: { type: "closed", label: "마감" },
       amount: "수강료 무료 · 초등 1~6학년 (재료비 별도)",
       details: [
         "<b>대상</b> 초등 1~6학년 (강좌별 13~17명)",
@@ -701,10 +702,26 @@
       note: "보증서·임대차계약서·등본·소득금액증명원 등을 내야 합니다(법인임차인·등록임대사업자 임대주택 제외). 문의 주택정책과 055-225-4195.",
       url: "https://www.changwon.go.kr/cwportal/10310/10438/10439.web?amode=view&cpage=136&not_ancmt_mgt_no=202977&section=gosi",
       source: "창원특례시 고시공고 제2026-186호 「2026년 전세보증금반환보증 보증료 지원사업 시행 공고」"
+    },
+    {
+      id: "early-life-health",
+      title: "창원보건소 생애초기건강관리사업 (방문건강관리)",
+      cat: "영유아·출산",
+      regions: ["의창·성산"],
+      status: { type: "regular", label: "정기 · 매월 첫째주 화 10시" },
+      amount: "무료 방문 건강관리 (임산부·만 2세 미만)",
+      details: [
+        "<b>대상</b> 창원시 의창구·성산구 거주 임산부 및 만 2세 미만 영아 가정 (방문일 기준 생후 8주 이내 산모·첫째아 우선)",
+        "<b>내용</b> 전문 간호사가 가정 방문해 신생아 성장발달·모유수유·산모 건강·산후우울 상담 (고위험군 만 24개월까지)",
+        "<b>신청</b> 2027년 1월 5일(화) 오전 10시 (매월 첫째주 화요일 10시), 창원시 누리집 모집신청접수 선착순 (산모 본인 신청)"
+      ],
+      note: "신청 후 방문까지 한 달 이상 걸려 27년 1월 출산 예정자부터 신청 가능하며, 배우자 대리 신청은 취소될 수 있습니다. 문의 055-225-6611.",
+      url: "https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&idx=889500&amode=view",
+      source: "창원특례시 새소식 「[창원보건소]생애초기건강관리사업 신청 (2027년 1월)」"
     }
   ];
 
-  var STATUS_CLASS = { always: "st-always", regular: "st-regular", open: "st-open" };
+  var STATUS_CLASS = { always: "st-always", regular: "st-regular", open: "st-open", closed: "st-closed" };
   var state = { region: "전체", cat: "전체" };
 
   var cardsEl = document.getElementById("cards");
